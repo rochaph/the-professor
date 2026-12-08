@@ -18,8 +18,8 @@ Resultado: ✅ acertou · ⚠️ parcial · ❌ errou · — ainda não pergunta
 | 4 | O que é um port de entrada? E um de saída? | 2026-10-15 | 2026-11-07 | ✅ |
 | 5 | Por que o port de saída é declarado no centro, e não no adapter? | 2026-10-15 | 2026-11-26 | ✅ |
 | 6 | Qual princípio do SOLID sustenta a Arquitetura Hexagonal? | 2026-10-15 | 2026-11-26 | ✅ |
-| 7 | Quando a Arquitetura Hexagonal *não* vale a pena? | 2026-10-15 | 2026-10-28 | ✅ |
-| 8 | Módulo único + ArchUnit vs. multi-módulo: quando cada um detecta a violação? | 2026-10-15 | 2026-11-05 | ✅ |
+| 7 | Quando a Arquitetura Hexagonal *não* vale a pena? | 2026-10-15 | 2026-12-02 | ✅ |
+| 8 | Módulo único + ArchUnit vs. multi-módulo: quando cada um detecta a violação? | 2026-10-15 | 2026-12-02 | ❌ |
 | 9 | Por que o multi-módulo não elimina o ArchUnit? | 2026-10-15 | 2026-11-05 | ✅ |
 | 10 | Por que os casos de uso não levam `@Service` nem `@Transactional` aqui? | 2026-10-15 | 2026-11-10 | ✅ |
 | 11 | Chamar o `payments` via HTTP gera que tipo de port, e onde ficam interface e implementação? | 2026-10-25 | 2026-11-11 | ✅ |
@@ -55,11 +55,14 @@ Resultado: ✅ acertou · ⚠️ parcial · ❌ errou · — ainda não pergunta
 | 41 | O que o `@ServiceConnection` faz no container de teste? | 2026-11-25 | 2026-11-25 | ✅ |
 | 42 | Pela pirâmide de testes, onde fica a maior parte dos testes de regra de negócio? | 2026-11-25 | 2026-11-25 | ✅ |
 | 43 | Por que um `Instant` gravado em `timestamptz` pode voltar diferente do enviado? | 2026-11-25 | 2026-11-26 | ✅ |
-| 44 | Por que o `@TestConfiguration` precisa de `@Import` em cada classe de teste? | 2026-11-25 | 2026-11-26 | ❌ |
+| 44 | Por que o `@TestConfiguration` precisa de `@Import` em cada classe de teste? | 2026-11-25 | 2026-12-02 | ✅ |
 | 45 | Por que renomear a tabela numa nova migration, e não editando a `V1` já aplicada? | 2026-11-26 | 2026-11-26 | ✅ |
 | 46 | Como renomear uma coluna em produção, com rolling deploy, sem derrubar o serviço (expand/contract)? | 2026-11-26 | 2026-11-26 | ✅ |
-| 47 | Trocou `POSTGRES_DB` no `.env` e o banco novo não existe: por quê? | 2026-11-26 | 2026-11-26 | ❌ |
+| 47 | Trocou `POSTGRES_DB` no `.env` e o banco novo não existe: por quê? | 2026-11-26 | 2026-12-02 | ✅ |
 | 48 | Por que renomear o campo da entidade e a migration no mesmo passo, com `ddl-auto: validate`? | 2026-11-26 | 2026-11-26 | ✅ |
+| 49 | Modelo anêmico vs. rico: quando cada um é a escolha certa? | 2026-12-02 | — | — |
+| 50 | Saga orquestrada vs. coreografada: qual o projeto usa, e onde aparece a outra? | 2026-12-06 | — | — |
+| 51 | Por que `POST /reviews/{id}/cancel`, e não `DELETE /reviews/{id}`, para cancelar? | 2026-12-02 | — | — |
 
 ## Registro
 
@@ -73,6 +76,17 @@ Uma entrada por sessão, da mais recente para a mais antiga.
 - **Quiz do dia:** acertos / total; perguntas novas entram no banco de revisão
 - **Ponto fraco:** o que precisa voltar na revisão
 -->
+
+### 2026-12-02 · M06 · Regras de negócio e a dor
+
+- **Status:** parcial (regras definidas; código ainda não começou)
+- **Aprendi:** modelo anêmico (regra no service) vs. rico (a entidade protege as invariantes): o rico vale quando há
+  estados e transições, e o anêmico, num CRUD. A M06 é anêmica de propósito, para sentir a dor antes da M07.
+  Regras fechadas: só partida jogada; uma análise por partida (`FAILED` e `CANCELLED` liberam novo pedido); cancelar só
+  em `PENDING`. Em 2026-12-06: a Saga será orquestrada pelo `reviews`, e o `notifications` reage por coreografia (ADR no Bloco 2).
+- **Quiz do dia:** não aplicado. Revisão: 3/4 (#8 ❌; #44, #47, #7 ✅).
+- **Ponto fraco:** quando o ArchUnit detecta a violação (fase de testes, não produção) (#8).
+- **Próximo passo:** enum `ReviewStatus` com os estados novos, depois a regra 2 com teste.
 
 ### 2026-11-26 · M05b · Migrar o domínio para o coach de CS2
 

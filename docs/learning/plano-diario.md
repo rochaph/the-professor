@@ -121,8 +121,11 @@ Os demais nascem nos blocos em que entram em cena: `quota` e `payments` no Bloco
 ### M06 · Regras de negócio e a dor
 
 - **Por quê:** sentir o problema que a Arquitetura Hexagonal resolve, antes de aprender a solução.
-- **Primeiro passo (5 min):** listar 3 regras (não analisar partida futura; partida que já tem análise em andamento;
-  cancelar só análise pendente, com estorno do crédito conforme o estado).
+- **Primeiro passo (5 min):** listar 3 regras, definidas em 2026-12-02:
+  1. Só analisa partida já jogada (`playedAt` no passado ou agora).
+  2. Uma análise por partida: novo pedido recusado se já existe análise `PENDING`, `PROCESSING` ou `READY`;
+     `FAILED` e `CANCELLED` liberam um novo pedido.
+  3. Só cancela antes de a IA começar (`PENDING`); depois disso, recusado. Estorno do crédito no Bloco 2.
 - **Pronto quando:**
   - [ ] Regras implementadas onde parecer natural no código em camadas, com testes
   - [ ] Endpoint de cancelamento
@@ -208,13 +211,23 @@ Os demais nascem nos blocos em que entram em cena: `quota` e `payments` no Bloco
   - [ ] Missões do Bloco 2 detalhadas neste arquivo
 - **Versão mínima:** anotação de estudo escrita.
 
+## Depois
+
+Ideias que surgiram durante as missões e ficam para quando o bloco certo chegar. Não viram desvio.
+
+- Perguntas de acompanhamento ao coach sobre uma análise pronta (Bloco 2, junto do `CoachPort`).
+- Análise atualizada quando o coach acha inconsistência: nova versão da mesma análise, não uma análise nova.
+- Status da análise em tempo real no front (SSE ou WebSocket via `bff`), para o botão de cancelar sumir quando a IA começar.
+- Cancelamento concorrente com o início da IA: transição atômica (`@Version` ou `UPDATE ... WHERE status = 'PENDING'`) no Bloco 2.
+
 ## Próximos blocos
 
 Detalhados em missões ao fim do bloco anterior.
 
 - **Bloco 2, Mensageria e consistência:** Kafka, Transactional Outbox, consumidor idempotente, retry/DLQ, Saga da
-  análise com compensação (`quota` e `payments`), com a IA falsa atrás do `CoachPort`; ADR curto do estilo de
-  comunicação entre serviços (REST síncrono + eventos, gRPC fora por ora), escrito pelo Claude
+  análise com compensação (`quota` e `payments`), com a IA falsa atrás do `CoachPort`; ADRs curtos do estilo de
+  comunicação entre serviços (REST síncrono + eventos, gRPC fora por ora) e da Saga (orquestrada pelo `reviews`;
+  `notifications` reage por coreografia), escritos pelo Claude
 - **Bloco 3, Session, OAuth 2.0/OIDC e API Gateway:** Keycloak, BFF com sessão no Redis, Authorization Code + PKCE,
   resource servers, consentimento do time por escopo, Client Credentials, Token Exchange, logout; `bff` como API Gateway
   com Spring Cloud Gateway: roteamento, rate limit, circuit breaker, token relay (`teams` e `bff`)
