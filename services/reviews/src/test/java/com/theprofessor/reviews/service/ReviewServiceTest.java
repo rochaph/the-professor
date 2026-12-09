@@ -6,12 +6,16 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.never;
+
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -48,9 +52,7 @@ class ReviewServiceTest {
         then(repository).should().save(saved.capture());
 
         assertThat(saved.getValue().getStatus()).isEqualTo(ReviewStatus.PENDING);
-
         assertThat(saved.getValue().getPlayedAt()).isEqualTo(playedAt.toInstant());
-
         assertThat(response.teamId()).isEqualTo(teamId);
     }
 
@@ -80,5 +82,18 @@ class ReviewServiceTest {
 
         assertThatThrownBy(() -> service.findById(reviewId)).isInstanceOf(ReviewNotFoundException.class)
                 .hasMessageContaining(reviewId.toString());
+    }
+
+    @Test
+    void requestThrowsWhenMatchAlreadyHasActiveReview() {
+        UUID teamId = UUID.randomUUID();
+        UUID matchId = UUID.randomUUID();
+
+        CreateReviewRequest reviewRequest = new CreateReviewRequest(teamId, matchId, OffsetDateTime.now());
+
+        given(repository.existsByMatchIdAndStatusIn(any(), any())).willReturn(true);
+
+        assertThatThrownBy(() -> service.request(reviewRequest)).isInstanceOf(ReviewAlreadyExistsException.class);
+        then(repository).should(never()).save(any());
     }
 }

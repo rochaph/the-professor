@@ -1,7 +1,11 @@
 package com.theprofessor.reviews.service;
 
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.UUID;
 
+import com.theprofessor.reviews.entity.ReviewStatus;
+import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +18,7 @@ import com.theprofessor.reviews.repository.ReviewRepository;
 
 @Service
 public class ReviewService {
+    private static final Set<ReviewStatus> BLOCKING_STATUSES = EnumSet.of(ReviewStatus.PENDING, ReviewStatus.PROCESSING, ReviewStatus.READY);
 
     private final ReviewRepository reviewRepository;
 
@@ -23,6 +28,10 @@ public class ReviewService {
 
     @Transactional
     public ReviewResponse request(CreateReviewRequest request) {
+        if (reviewRepository.existsByMatchIdAndStatusIn(request.matchId(), BLOCKING_STATUSES)) {
+            throw new ReviewAlreadyExistsException(request.matchId());
+        }
+
         Review review = new Review(
             request.teamId(),
             request.matchId(),
