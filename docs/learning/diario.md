@@ -63,6 +63,8 @@ Resultado: ✅ acertou · ⚠️ parcial · ❌ errou · — ainda não pergunta
 | 49 | Modelo anêmico vs. rico: quando cada um é a escolha certa? | 2026-12-02 | — | — |
 | 50 | Saga orquestrada vs. coreografada: qual o projeto usa, e onde aparece a outra? | 2026-12-06 | — | — |
 | 51 | Por que `POST /reviews/{id}/cancel`, e não `DELETE /reviews/{id}`, para cancelar? | 2026-12-02 | — | — |
+| 52 | Um service `@Transactional` lança uma exceção checked depois de gravar: o que acontece com a transação? | 2026-12-09 | — | — |
+| 53 | No teste da recusa, por que verificar `never().save(...)`, além da exceção? | 2026-12-09 | — | — |
 
 ## Registro
 
@@ -76,6 +78,19 @@ Uma entrada por sessão, da mais recente para a mais antiga.
 - **Quiz do dia:** acertos / total; perguntas novas entram no banco de revisão
 - **Ponto fraco:** o que precisa voltar na revisão
 -->
+
+### 2026-12-09 · M06 · Regras de negócio e a dor (versão mínima)
+
+- **Status:** versão mínima (enum e regra 2 com teste; cancelamento fica para a próxima sessão)
+- **Aprendi:** `ReviewStatus` com os estados do domínio novo. Regra 2 com query derivada do Spring Data
+  (`existsByMatchIdAndStatusIn`), `BLOCKING_STATUSES` com nome, `ReviewAlreadyExistsException` (`RuntimeException`, para o
+  `@Transactional` fazer rollback) e 409 com Problem Details no handler. O teste confere a exceção e o `never().save(...)`.
+- **A dor:** a regra 1 vive no DTO e depende do `@Valid` no controller; a regra 2 se espalhou por service (o `if` e o
+  conjunto de status), repository (a query), exceção e handler. Nada impede `setStatus(PENDING)` numa análise `READY`:
+  a máquina de estados só existe nas regras implícitas de quem escreve o código.
+- **Quiz do dia:** não aplicado (sessão sem perguntas, a pedido).
+- **Ponto fraco:** enxergar que a regra se espalha além do service (respondi "só no service").
+- **Próximo passo:** `POST /reviews/{id}/cancel` (só `PENDING`; 409 nos demais; 404 se não existe), com testes.
 
 ### 2026-12-02 · M06 · Regras de negócio e a dor
 
