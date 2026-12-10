@@ -19,7 +19,7 @@ Resultado: ✅ acertou · ⚠️ parcial · ❌ errou · — ainda não pergunta
 | 5 | Por que o port de saída é declarado no centro, e não no adapter? | 2026-10-15 | 2026-11-26 | ✅ |
 | 6 | Qual princípio do SOLID sustenta a Arquitetura Hexagonal? | 2026-10-15 | 2026-11-26 | ✅ |
 | 7 | Quando a Arquitetura Hexagonal *não* vale a pena? | 2026-10-15 | 2026-12-02 | ✅ |
-| 8 | Módulo único + ArchUnit vs. multi-módulo: quando cada um detecta a violação? | 2026-10-15 | 2026-12-02 | ❌ |
+| 8 | Módulo único + ArchUnit vs. multi-módulo: quando cada um detecta a violação? | 2026-10-15 | 2026-12-10 | ✅ |
 | 9 | Por que o multi-módulo não elimina o ArchUnit? | 2026-10-15 | 2026-11-05 | ✅ |
 | 10 | Por que os casos de uso não levam `@Service` nem `@Transactional` aqui? | 2026-10-15 | 2026-11-10 | ✅ |
 | 11 | Chamar o `payments` via HTTP gera que tipo de port, e onde ficam interface e implementação? | 2026-10-25 | 2026-11-11 | ✅ |
@@ -62,9 +62,13 @@ Resultado: ✅ acertou · ⚠️ parcial · ❌ errou · — ainda não pergunta
 | 48 | Por que renomear o campo da entidade e a migration no mesmo passo, com `ddl-auto: validate`? | 2026-11-26 | 2026-11-26 | ✅ |
 | 49 | Modelo anêmico vs. rico: quando cada um é a escolha certa? | 2026-12-02 | — | — |
 | 50 | Saga orquestrada vs. coreografada: qual o projeto usa, e onde aparece a outra? | 2026-12-06 | — | — |
-| 51 | Por que `POST /reviews/{id}/cancel`, e não `DELETE /reviews/{id}`, para cancelar? | 2026-12-02 | — | — |
-| 52 | Um service `@Transactional` lança uma exceção checked depois de gravar: o que acontece com a transação? | 2026-12-09 | — | — |
-| 53 | No teste da recusa, por que verificar `never().save(...)`, além da exceção? | 2026-12-09 | — | — |
+| 51 | Por que `POST /reviews/{id}/cancel`, e não `DELETE /reviews/{id}`, para cancelar? | 2026-12-02 | 2026-12-10 | ✅ |
+| 52 | Um service `@Transactional` lança uma exceção checked depois de gravar: o que acontece com a transação? | 2026-12-09 | 2026-12-10 | ✅ |
+| 53 | No teste da recusa, por que verificar `never().save(...)`, além da exceção? | 2026-12-09 | 2026-12-10 | ✅ |
+| 54 | O `cancel()` muda o status sem chamar `save()`: por que o `UPDATE` chega ao banco? | 2026-12-10 | 2026-12-10 | ✅ |
+| 55 | `@Mock` de repository sem `given(...)`: o que o `findById` devolve? | 2026-12-10 | 2026-12-10 | ✅ |
+| 56 | O teste unitário do `cancel()`, com repository mockado, prova o quê, e o que ele não prova? | 2026-12-10 | 2026-12-10 | ✅ |
+| 57 | Por que `getId()` é `null` numa entidade criada com `new`, e quando o id passa a existir? | 2026-12-10 | 2026-12-10 | ❌ |
 
 ## Registro
 
@@ -78,6 +82,18 @@ Uma entrada por sessão, da mais recente para a mais antiga.
 - **Quiz do dia:** acertos / total; perguntas novas entram no banco de revisão
 - **Ponto fraco:** o que precisa voltar na revisão
 -->
+
+### 2026-12-10 · M06 · Regras de negócio e a dor (fechamento)
+
+- **Status:** concluída
+- **Aprendi:** `POST /reviews/{id}/cancel`: 404 se não existe, 409 (`ReviewCannotBeCancelledException`) se não está
+  `PENDING`, e `CANCELLED` sem `save()`, por dirty checking dentro do `@Transactional`. Dois tropeços no teste da recusa: faltou
+  o `given(findById)` (o mock devolve `Optional.empty()` e virou 404), e a mensagem usava `review.getId()`, que é `null`
+  numa entidade criada com `new` (o JPA só gera o id ao persistir); o certo é o `id` do parâmetro.
+- **A dor (complemento):** o teste precisa do `setStatus(READY)` público para montar o cenário, o mesmo setter que deixa
+  qualquer código quebrar a máquina de estados. A regra de cancelamento ficou no service, separada dos dados que ela protege.
+- **Quiz do dia:** 3/4 (#57 ❌). Revisão: 4/4 (#8, #51, #52, #53).
+- **Ponto fraco:** quando o JPA gera o id (#57).
 
 ### 2026-12-09 · M06 · Regras de negócio e a dor (versão mínima)
 

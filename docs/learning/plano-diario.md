@@ -24,7 +24,7 @@ Uma missão por dia, de ~60 minutos, com começo, meio e fim. A rotina das 15h l
 | M04 · CRUD de agendamento em camadas | 1 | concluída |
 | M05 · Testes no Spring | 1 | concluída |
 | M05b · Migrar o domínio para o coach de CS2 | 1 | concluída |
-| M06 · Regras de negócio e a dor | 1 | pendente |
+| M06 · Regras de negócio e a dor | 1 | concluída |
 | M07 · Domínio puro | 1 | pendente |
 | M08 · Ports e caso de uso | 1 | pendente |
 | M09 · Adapters e wiring | 1 | pendente |
@@ -127,9 +127,9 @@ Os demais nascem nos blocos em que entram em cena: `quota` e `payments` no Bloco
      `FAILED` e `CANCELLED` liberam um novo pedido.
   3. Só cancela antes de a IA começar (`PENDING`); depois disso, recusado. Estorno do crédito no Bloco 2.
 - **Pronto quando:**
-  - [ ] Regras implementadas onde parecer natural no código em camadas, com testes
-  - [ ] Endpoint de cancelamento
-  - [ ] Anotação curta no diário: onde cada regra foi parar e o que incomodou
+  - [x] Regras implementadas onde parecer natural no código em camadas, com testes
+  - [x] Endpoint de cancelamento
+  - [x] Anotação curta no diário: onde cada regra foi parar e o que incomodou
 - **Conceito de entrevista:** modelo anêmico vs. rico; por que regra no service se espalha.
 - **Versão mínima:** uma regra com teste e a anotação da dor.
 
