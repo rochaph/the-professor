@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import com.theprofessor.reviews.entity.ReviewStatus;
 import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
+import com.theprofessor.reviews.exception.ReviewCannotBeCancelledException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,6 +47,19 @@ public class ReviewService {
     @Transactional(readOnly = true)
     public ReviewResponse findById(UUID id) {
         Review review = reviewRepository.findById(id).orElseThrow(() -> new ReviewNotFoundException(id));
+        return ReviewResponse.from(review);
+    }
+
+    @Transactional
+    public ReviewResponse cancel(UUID id) {
+        Review review = reviewRepository.findById(id).orElseThrow(() -> new ReviewNotFoundException(id));
+
+        if(!review.getStatus().equals(ReviewStatus.PENDING)) {
+            throw new ReviewCannotBeCancelledException(id, review.getStatus());
+        }
+
+        review.setStatus(ReviewStatus.CANCELLED);
+
         return ReviewResponse.from(review);
     }
 }

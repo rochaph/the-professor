@@ -8,6 +8,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
+import com.theprofessor.reviews.exception.ReviewCannotBeCancelledException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -95,5 +96,48 @@ class ReviewServiceTest {
 
         assertThatThrownBy(() -> service.request(reviewRequest)).isInstanceOf(ReviewAlreadyExistsException.class);
         then(repository).should(never()).save(any());
+    }
+
+    @Test
+    void requestCancelsValidReview() {
+        UUID reviewId = UUID.randomUUID();
+        UUID teamId = UUID.randomUUID();
+        UUID matchId = UUID.randomUUID();
+        OffsetDateTime playedAt = OffsetDateTime.now().minusDays(1);
+
+        var review = new Review(teamId, matchId, playedAt.toInstant());
+
+        given(repository.findById(reviewId)).willReturn(Optional.of(review));
+
+        var response = service.cancel(reviewId);
+
+        assertThat(response.status()).isEqualTo(ReviewStatus.CANCELLED);
+    }
+
+    @Test
+    void requestCancelsThrowsExceptionForInvalidReview() {
+        UUID reviewId = UUID.randomUUID();
+        UUID teamId = UUID.randomUUID();
+        UUID matchId = UUID.randomUUID();
+        OffsetDateTime playedAt = OffsetDateTime.now().minusDays(1);
+
+        var review = new Review(teamId, matchId, playedAt.toInstant());
+
+        review.setStatus(ReviewStatus.READY);
+
+        given(repository.findById(reviewId)).willReturn(Optional.of(review));
+
+        assertThatThrownBy(() -> service.cancel(reviewId)).isInstanceOf(ReviewCannotBeCancelledException.class)
+            .hasMessageContaining(reviewId.toString());
+    }
+
+    @Test
+    void requestCancelsThrowsExceptionForNonExistingReview() {
+        UUID reviewId = UUID.randomUUID();
+
+        given(repository.findById(reviewId)).willReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.cancel(reviewId)).isInstanceOf(ReviewNotFoundException.class)
+            .hasMessageContaining(reviewId.toString());
     }
 }

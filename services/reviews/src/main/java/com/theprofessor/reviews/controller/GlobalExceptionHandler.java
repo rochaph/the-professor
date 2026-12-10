@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
+import com.theprofessor.reviews.exception.ReviewCannotBeCancelledException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -22,12 +23,17 @@ import com.theprofessor.reviews.exception.ReviewNotFoundException;
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(ReviewNotFoundException.class)
-    public ProblemDetail handleNotFound(ReviewNotFoundException exception) {
+    public ProblemDetail handleReviewNotFound(ReviewNotFoundException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
     @ExceptionHandler(ReviewAlreadyExistsException.class)
-    public ProblemDetail handleAlreadyExists(ReviewAlreadyExistsException exception) {
+    public ProblemDetail handleReviewAlreadyExists(ReviewAlreadyExistsException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(ReviewCannotBeCancelledException.class)
+    public ProblemDetail handleReviewCannotBeCancelled(ReviewCannotBeCancelledException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
     }
 

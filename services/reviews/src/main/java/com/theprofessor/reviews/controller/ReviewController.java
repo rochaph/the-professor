@@ -29,7 +29,7 @@ public class ReviewController {
     }
 
     @PostMapping
-    public ResponseEntity<ReviewResponse> create(@Valid @RequestBody CreateReviewRequest request) {
+        public ResponseEntity<ReviewResponse> create(@Valid @RequestBody CreateReviewRequest request) {
         ReviewResponse response = this.reviewService.request(request);
 
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -43,5 +43,10 @@ public class ReviewController {
     @GetMapping("/{id}")
     public ReviewResponse getById(@PathVariable UUID id){
         return this.reviewService.findById(id);
+    }
+
+    @PostMapping("/{id}/cancel")
+    public ReviewResponse cancel(@PathVariable UUID id){
+        return this.reviewService.cancel(id);
     }
 }
