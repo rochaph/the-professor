@@ -54,7 +54,7 @@ public class ReviewService {
     public ReviewResponse cancel(UUID id) {
         Review review = reviewRepository.findById(id).orElseThrow(() -> new ReviewNotFoundException(id));
 
-        if(!review.getStatus().equals(ReviewStatus.PENDING)) {
+        if (review.getStatus() != ReviewStatus.PENDING) {
             throw new ReviewCannotBeCancelledException(id, review.getStatus());
         }
 

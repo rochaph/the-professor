@@ -5,7 +5,6 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.theprofessor.reviews.entity.Review;
 import com.theprofessor.reviews.exception.ReviewCannotBeCancelledException;
 import org.junit.jupiter.api.Test;
 

@@ -99,7 +99,7 @@ class ReviewServiceTest {
     }
 
     @Test
-    void requestCancelsValidReview() {
+    void cancelSetsStatusToCancelled() {
         UUID reviewId = UUID.randomUUID();
         UUID teamId = UUID.randomUUID();
         UUID matchId = UUID.randomUUID();
@@ -115,7 +115,7 @@ class ReviewServiceTest {
     }
 
     @Test
-    void requestCancelsThrowsExceptionForInvalidReview() {
+    void cancelThrowsWhenNotPending() {
         UUID reviewId = UUID.randomUUID();
         UUID teamId = UUID.randomUUID();
         UUID matchId = UUID.randomUUID();
@@ -132,7 +132,7 @@ class ReviewServiceTest {
     }
 
     @Test
-    void requestCancelsThrowsExceptionForNonExistingReview() {
+    void cancelThrowsWhenNotFound() {
         UUID reviewId = UUID.randomUUID();
 
         given(repository.findById(reviewId)).willReturn(Optional.empty());
