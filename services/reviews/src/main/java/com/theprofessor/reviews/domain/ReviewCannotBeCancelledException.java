@@ -1,6 +1,4 @@
-package com.theprofessor.reviews.exception;
-
-import com.theprofessor.reviews.entity.ReviewStatus;
+package com.theprofessor.reviews.domain;
 
 import java.util.UUID;
 

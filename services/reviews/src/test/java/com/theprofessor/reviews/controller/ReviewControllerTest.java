@@ -4,14 +4,10 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-
-import com.theprofessor.reviews.exception.ReviewCannotBeCancelledException;
 import org.junit.jupiter.api.Test;
-
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verifyNoInteractions;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.HttpStatus;
@@ -19,8 +15,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
+import com.theprofessor.reviews.domain.ReviewCannotBeCancelledException;
+import com.theprofessor.reviews.domain.ReviewStatus;
 import com.theprofessor.reviews.dto.ReviewResponse;
-import com.theprofessor.reviews.entity.ReviewStatus;
 import com.theprofessor.reviews.exception.ReviewNotFoundException;
 import com.theprofessor.reviews.service.ReviewService;
 

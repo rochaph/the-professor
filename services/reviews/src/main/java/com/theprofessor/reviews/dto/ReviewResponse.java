@@ -3,8 +3,8 @@ package com.theprofessor.reviews.dto;
 import java.time.Instant;
 import java.util.UUID;
 
+import com.theprofessor.reviews.domain.ReviewStatus;
 import com.theprofessor.reviews.entity.Review;
-import com.theprofessor.reviews.entity.ReviewStatus;
 
 public record ReviewResponse(UUID id, UUID teamId, UUID matchId, Instant playedAt, ReviewStatus status) {
 

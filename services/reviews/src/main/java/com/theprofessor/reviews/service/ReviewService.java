@@ -4,15 +4,15 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.UUID;
 
-import com.theprofessor.reviews.entity.ReviewStatus;
-import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
-import com.theprofessor.reviews.exception.ReviewCannotBeCancelledException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.theprofessor.reviews.domain.ReviewCannotBeCancelledException;
+import com.theprofessor.reviews.domain.ReviewStatus;
 import com.theprofessor.reviews.dto.CreateReviewRequest;
 import com.theprofessor.reviews.dto.ReviewResponse;
 import com.theprofessor.reviews.entity.Review;
+import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
 import com.theprofessor.reviews.exception.ReviewNotFoundException;
 import com.theprofessor.reviews.repository.ReviewRepository;
 

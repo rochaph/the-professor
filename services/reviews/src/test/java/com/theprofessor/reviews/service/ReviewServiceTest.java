@@ -6,24 +6,22 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
-import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
-import com.theprofessor.reviews.exception.ReviewCannotBeCancelledException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
-import static org.mockito.Mockito.never;
-
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.never;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.theprofessor.reviews.domain.ReviewCannotBeCancelledException;
+import com.theprofessor.reviews.domain.ReviewStatus;
 import com.theprofessor.reviews.dto.CreateReviewRequest;
 import com.theprofessor.reviews.entity.Review;
-import com.theprofessor.reviews.entity.ReviewStatus;
+import com.theprofessor.reviews.exception.ReviewAlreadyExistsException;
 import com.theprofessor.reviews.exception.ReviewNotFoundException;
 import com.theprofessor.reviews.repository.ReviewRepository;
 
