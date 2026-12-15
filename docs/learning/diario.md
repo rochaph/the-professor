@@ -20,7 +20,7 @@ Resultado: ✅ acertou · ⚠️ parcial · ❌ errou · — ainda não pergunta
 | 6 | Qual princípio do SOLID sustenta a Arquitetura Hexagonal? | 2026-10-15 | 2026-11-26 | ✅ |
 | 7 | Quando a Arquitetura Hexagonal *não* vale a pena? | 2026-10-15 | 2026-12-02 | ✅ |
 | 8 | Módulo único + ArchUnit vs. multi-módulo: quando cada um detecta a violação? | 2026-10-15 | 2026-12-10 | ✅ |
-| 9 | Por que o multi-módulo não elimina o ArchUnit? | 2026-10-15 | 2026-11-05 | ✅ |
+| 9 | Por que o multi-módulo não elimina o ArchUnit? | 2026-10-15 | 2026-12-15 | ✅ |
 | 10 | Por que os casos de uso não levam `@Service` nem `@Transactional` aqui? | 2026-10-15 | 2026-11-10 | ✅ |
 | 11 | Chamar o `payments` via HTTP gera que tipo de port, e onde ficam interface e implementação? | 2026-10-25 | 2026-11-11 | ✅ |
 | 12 | No multi-módulo, em que módulo fica a `@SpringBootApplication` e quais módulos têm Spring no classpath? | 2026-10-25 | 2026-11-05 | ✅ |
@@ -60,15 +60,19 @@ Resultado: ✅ acertou · ⚠️ parcial · ❌ errou · — ainda não pergunta
 | 46 | Como renomear uma coluna em produção, com rolling deploy, sem derrubar o serviço (expand/contract)? | 2026-11-26 | 2026-11-26 | ✅ |
 | 47 | Trocou `POSTGRES_DB` no `.env` e o banco novo não existe: por quê? | 2026-11-26 | 2026-12-02 | ✅ |
 | 48 | Por que renomear o campo da entidade e a migration no mesmo passo, com `ddl-auto: validate`? | 2026-11-26 | 2026-11-26 | ✅ |
-| 49 | Modelo anêmico vs. rico: quando cada um é a escolha certa? | 2026-12-02 | — | — |
-| 50 | Saga orquestrada vs. coreografada: qual o projeto usa, e onde aparece a outra? | 2026-12-06 | — | — |
+| 49 | Modelo anêmico vs. rico: quando cada um é a escolha certa? | 2026-12-02 | 2026-12-15 | ✅ |
+| 50 | Saga orquestrada vs. coreografada: qual o projeto usa, e onde aparece a outra? | 2026-12-06 | 2026-12-15 | ❌ |
 | 51 | Por que `POST /reviews/{id}/cancel`, e não `DELETE /reviews/{id}`, para cancelar? | 2026-12-02 | 2026-12-10 | ✅ |
 | 52 | Um service `@Transactional` lança uma exceção checked depois de gravar: o que acontece com a transação? | 2026-12-09 | 2026-12-10 | ✅ |
 | 53 | No teste da recusa, por que verificar `never().save(...)`, além da exceção? | 2026-12-09 | 2026-12-10 | ✅ |
 | 54 | O `cancel()` muda o status sem chamar `save()`: por que o `UPDATE` chega ao banco? | 2026-12-10 | 2026-12-10 | ✅ |
 | 55 | `@Mock` de repository sem `given(...)`: o que o `findById` devolve? | 2026-12-10 | 2026-12-10 | ✅ |
 | 56 | O teste unitário do `cancel()`, com repository mockado, prova o quê, e o que ele não prova? | 2026-12-10 | 2026-12-10 | ✅ |
-| 57 | Por que `getId()` é `null` numa entidade criada com `new`, e quando o id passa a existir? | 2026-12-10 | 2026-12-10 | ❌ |
+| 57 | Por que `getId()` é `null` numa entidade criada com `new`, e quando o id passa a existir? | 2026-12-10 | 2026-12-15 | ✅ |
+| 58 | Por que `MatchScore` é um value object e `Review` é uma entidade? | 2026-12-15 | 2026-12-15 | ✅ |
+| 59 | Por que o `Review` guarda `teamId` e `matchId`, e não objetos `Team` e `Match`? | 2026-12-15 | 2026-12-15 | ✅ |
+| 60 | Por que `Review.request(...)` recebe `now` por parâmetro, e não chama `Instant.now()`? | 2026-12-15 | 2026-12-15 | ✅ |
+| 61 | Por que não pôr `@Entity` no próprio `domain.Review`? | 2026-12-15 | 2026-12-15 | ✅ |
 
 ## Registro
 
@@ -82,6 +86,21 @@ Uma entrada por sessão, da mais recente para a mais antiga.
 - **Quiz do dia:** acertos / total; perguntas novas entram no banco de revisão
 - **Ponto fraco:** o que precisa voltar na revisão
 -->
+
+### 2026-12-15 · M07 · Domínio puro
+
+- **Status:** concluída
+- **Aprendi:** pacote `domain` sem Spring nem JPA. `MatchScore` é um value object que não deixa criar placar impossível.
+  `Review` protege a própria máquina de estados: não há `setStatus`, o id nasce no `request()` (sem esperar o JPA) e o
+  relógio entra por parâmetro. A regra 2 (uma análise ativa por partida) não cabe no agregado, porque exige buscar outras
+  análises: fica para o caso de uso (M08). No teste, em relação à M06, não há o que simular, e só se chega a um estado pelo
+  caminho que o domínio permite (`startProcessing()` no lugar de `setStatus(READY)`).
+- **Decisão:** o `MatchScore` aceita qualquer quantidade de rounds, com empate (treino, MR8, prorrogações); recusa só
+  negativo e 0–0. Aquecimento e faca não entram no placar.
+- **Quiz do dia:** 4/4. Revisão: 3/4 (#50 ❌; #57, #49, #9 ✅).
+- **Ponto fraco:** quem orquestra a Saga: é o `reviews`, não o `payments` (#50). Cancelar só vale em `PENDING`, nunca em
+  `PROCESSING`.
+- **Próximo passo:** M08. O service ainda usa a `entity.Review`; o `domain.Review` só entra no fluxo na M08 e na M09.
 
 ### 2026-12-10 · M06 · Regras de negócio e a dor (fechamento)
 

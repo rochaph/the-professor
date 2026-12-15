@@ -25,7 +25,7 @@ Uma missão por dia, de ~60 minutos, com começo, meio e fim. A rotina das 15h l
 | M05 · Testes no Spring | 1 | concluída |
 | M05b · Migrar o domínio para o coach de CS2 | 1 | concluída |
 | M06 · Regras de negócio e a dor | 1 | concluída |
-| M07 · Domínio puro | 1 | pendente |
+| M07 · Domínio puro | 1 | concluída |
 | M08 · Ports e caso de uso | 1 | pendente |
 | M09 · Adapters e wiring | 1 | pendente |
 | M10 · Testes de arquitetura com ArchUnit | 1 | pendente |
@@ -139,10 +139,10 @@ Os demais nascem nos blocos em que entram em cena: `quota` e `payments` no Bloco
 - **Primeiro passo (5 min):** desenhar a máquina de estados da análise
   (pendente → processando → pronta; falhou; cancelada).
 - **Pronto quando:**
-  - [ ] Pacote `domain` com `Review` (sem setters públicos nem anotações JPA), `ReviewStatus` e `MatchScore`
-    (value object que só aceita placar possível)
-  - [ ] Time e partida referenciados só por ID (são do `teams`)
-  - [ ] Regras da M06 movidas para o agregado, com testes unitários sem Spring
+  - [x] Pacote `domain` com `Review` (sem setters públicos nem anotações JPA), `ReviewStatus` e `MatchScore`
+    (value object que só aceita placar possível: sem negativo nem 0–0, com qualquer quantidade de rounds)
+  - [x] Time e partida referenciados só por ID (são do `teams`)
+  - [x] Regras 1 e 3 da M06 no agregado, com testes unitários sem Spring (a regra 2 depende de consulta: vai para a M08)
 - **Conceito de entrevista:** agregado, value object, invariantes, referência entre agregados por ID.
 - **Versão mínima:** `MatchScore` com testes.
 
