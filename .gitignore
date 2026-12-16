@@ -5,6 +5,8 @@ target/
 build/
 .gradle/
 out/
+# O pacote application.port.out é código-fonte
+!**/src/**/out/
 *.class
 *.jar
 *.war
