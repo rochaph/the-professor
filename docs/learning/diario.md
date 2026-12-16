@@ -87,6 +87,16 @@ Uma entrada por sessão, da mais recente para a mais antiga.
 - **Ponto fraco:** o que precisa voltar na revisão
 -->
 
+### 2026-12-15 · M08 · Ports e caso de uso (versão mínima)
+
+- **Status:** versão mínima (ports declarados e compilando; segunda missão do dia)
+- **Aprendi:** o port de entrada (`RequestReviewUseCase`, com `RequestReviewCommand`) é o que a aplicação oferece; o de saída
+  (`ReviewRepository`) é só o que o caso de uso precisa, sem estender `JpaRepository`. A lista de status ativos é passada
+  pelo núcleo em `existsByMatchIdAndStatusIn`, para a regra não ir parar no adapter.
+- **Quiz do dia:** não aplicado (fica para o fechamento da missão).
+- **Ponto fraco:** ainda não avaliado.
+- **Próximo passo:** classe que implementa `RequestReviewUseCase`, sem anotações Spring, e teste com repositório em memória.
+
 ### 2026-12-15 · M07 · Domínio puro
 
 - **Status:** concluída
@@ -95,6 +105,8 @@ Uma entrada por sessão, da mais recente para a mais antiga.
   relógio entra por parâmetro. A regra 2 (uma análise ativa por partida) não cabe no agregado, porque exige buscar outras
   análises: fica para o caso de uso (M08). No teste, em relação à M06, não há o que simular, e só se chega a um estado pelo
   caminho que o domínio permite (`startProcessing()` no lugar de `setStatus(READY)`).
+- **Nas minhas palavras (por que tirar o `setStatus`):** a regra fica atrelada à classe `Review` e aos métodos dela, o que
+  não permite erros de reprocessamento, como setar o status como pendente em outro lugar do código.
 - **Decisão:** o `MatchScore` aceita qualquer quantidade de rounds, com empate (treino, MR8, prorrogações); recusa só
   negativo e 0–0. Aquecimento e faca não entram no placar.
 - **Quiz do dia:** 4/4. Revisão: 3/4 (#50 ❌; #57, #49, #9 ✅).

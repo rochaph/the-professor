@@ -26,7 +26,7 @@ Uma missão por dia, de ~60 minutos, com começo, meio e fim. A rotina das 15h l
 | M05b · Migrar o domínio para o coach de CS2 | 1 | concluída |
 | M06 · Regras de negócio e a dor | 1 | concluída |
 | M07 · Domínio puro | 1 | concluída |
-| M08 · Ports e caso de uso | 1 | pendente |
+| M08 · Ports e caso de uso | 1 | em andamento |
 | M09 · Adapters e wiring | 1 | pendente |
 | M10 · Testes de arquitetura com ArchUnit | 1 | pendente |
 | M11 · Extrair multi-módulo | 1 | pendente |
@@ -151,7 +151,7 @@ Os demais nascem nos blocos em que entram em cena: `quota` e `payments` no Bloco
 - **Por quê:** é aqui que ports de entrada e de saída deixam de ser teoria.
 - **Primeiro passo (5 min):** escrever só as assinaturas de `RequestReviewUseCase` e `ReviewRepository`.
 - **Pronto quando:**
-  - [ ] Pacote `application` com o port de entrada e um comando, e o port de saída
+  - [x] Pacote `application` com o port de entrada e um comando, e o port de saída
   - [ ] Caso de uso sem anotações Spring, recusando partida que já tem análise em andamento
   - [ ] Teste unitário do caso de uso com repositório em memória
 - **Conceito de entrevista:** ports in/out, inversão de dependência, comandos.
